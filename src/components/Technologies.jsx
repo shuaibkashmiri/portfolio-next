@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import { RiReactjsLine } from "react-icons/ri";
 import {
   FaHtml5,
@@ -6,15 +8,37 @@ import {
   FaGitAlt,
   FaCss3Alt,
   FaJsSquare,
+  FaAws,
+  FaDocker,
 } from "react-icons/fa";
 import {
   SiMongodb,
   SiTypescript,
   SiNextdotjs,
   SiPostgresql,
+  SiNestjs,
+  SiExpress,
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 import { motion } from "framer-motion";
+
+const iconComponents = {
+  FaNodeJs,
+  RiReactjsLine,
+  SiNextdotjs,
+  TbBrandReactNative,
+  SiTypescript,
+  FaJsSquare,
+  SiMongodb,
+  SiPostgresql,
+  FaHtml5,
+  FaCss3Alt,
+  FaAws,
+  FaDocker,
+  FaGitAlt,
+  SiNestjs,
+  SiExpress,
+};
 
 const iconVariants = (duration) => ({
   initial: { y: -10 },
@@ -30,38 +54,39 @@ const iconVariants = (duration) => ({
 });
 
 const Technologies = () => {
-  const technologies = [
-    { icon: FaNodeJs, color: "text-green-500", name: "Node.js", duration: 2.5 },
-    { icon: RiReactjsLine, color: "text-purple-400", name: "React", duration: 3 },
-    { icon: SiNextdotjs, color: "text-white", name: "Next.js", duration: 4 },
-    {
-      icon: TbBrandReactNative,
-      color: "text-blue-400",
-      name: "React Native",
-      duration: 3.5,
-    },
-    {
-      icon: SiTypescript,
-      color: "text-blue-600",
-      name: "TypeScript",
-      duration: 4.5,
-    },
-    {
-      icon: FaJsSquare,
-      color: "text-yellow-400",
-      name: "JavaScript",
-      duration: 2,
-    },
-    { icon: SiMongodb, color: "text-green-500", name: "MongoDB", duration: 5 },
-    {
-      icon: SiPostgresql,
-      color: "text-blue-400",
-      name: "PostgreSQL",
-      duration: 3.8,
-    },
-    { icon: FaHtml5, color: "text-orange-500", name: "HTML5", duration: 6 },
-    { icon: FaCss3Alt, color: "text-blue-500", name: "CSS3", duration: 4 },
-  ];
+  const [technologies, setTechnologies] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTechnologies = async () => {
+      try {
+        const res = await fetch("/api/technologies", { cache: 'no-store' });
+        const data = await res.json();
+        setTechnologies(data);
+      } catch (error) {
+        console.error("Error fetching technologies:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTechnologies();
+  }, []);
+
+  if (loading) {
+    return (
+      <div id="technologies" className="scroll-mt-24 bg-black">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 text-center text-4xl md:text-5xl font-bold text-white"
+        >
+          Technologies
+        </motion.h1>
+        <div className="text-center text-gray-400">Loading...</div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -87,10 +112,12 @@ const Technologies = () => {
           className="grid grid-cols-4 sm:grid-cols-5 gap-3 md:gap-4 justify-items-center"
         >
           {technologies.map((tech, index) => {
-            const Icon = tech.icon;
+            const Icon = iconComponents[tech.icon];
+            if (!Icon) return null;
+            
             return (
               <motion.div
-                key={index}
+                key={tech._id || index}
                 variants={iconVariants(tech.duration)}
                 initial="initial"
                 animate="animate"

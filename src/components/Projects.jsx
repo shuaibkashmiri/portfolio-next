@@ -8,6 +8,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/pagination";
+import { highlightAIKeywords } from "@/utils/highlightAI";
 
 // Add scrollbar styling
 const scrollbarStyles = `
@@ -87,7 +88,7 @@ const ProjectCard = ({ project, index }) => {
               {project.title}
             </h3>
             <p className="text-gray-400 text-xs mb-3 line-clamp-2 flex-1">
-              {project.description}
+              {highlightAIKeywords(project.description)}
             </p>
 
             {/* Project Technologies */}
@@ -117,7 +118,7 @@ const ProjectCard = ({ project, index }) => {
               {project.title}
             </h3>
             <p className="text-gray-300 text-sm leading-relaxed">
-              {project.description}
+              {highlightAIKeywords(project.description)}
             </p>
           </div>
 
@@ -166,7 +167,9 @@ const Projects = () => {
       try {
         const res = await fetch("/api/projects", { cache: 'no-store' });
         const data = await res.json();
-        setProjects(data);
+        // Sort projects by order field
+        const sortedProjects = data.sort((a, b) => (a.order || 0) - (b.order || 0));
+        setProjects(sortedProjects);
       } catch (error) {
         console.error("Error fetching projects:", error);
       } finally {
@@ -219,7 +222,7 @@ const Projects = () => {
           </div>
 
           {/* Mobile Slider */}
-          <div className="block sm:hidden">
+          <div className="block sm:hidden mb-16">
             <Swiper
               modules={[Autoplay, Pagination]}
               spaceBetween={20}
@@ -250,7 +253,7 @@ const Projects = () => {
             ))}
           </div>
 
-          {/* Load More Button */}
+          {/* View All Button */}
           {hasMore && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -258,14 +261,14 @@ const Projects = () => {
               transition={{ duration: 0.4 }}
               className="flex justify-center"
             >
-              <motion.button
+              <motion.a
+                href="/projects"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={handleLoadMore}
-                className="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors"
+                className="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors inline-block"
               >
-                Load More Projects
-              </motion.button>
+                View All Projects
+              </motion.a>
             </motion.div>
           )}
         </motion.div>

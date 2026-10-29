@@ -201,6 +201,18 @@ const projects = [
 
 const services = [
   {
+    title: "Enterprise Solutions (SaaS, CRM, ERP)",
+    description: "AI-powered enterprise solutions including SaaS platforms, CRM systems, and ERP solutions for streamlined business operations. Leverage Artificial Intelligence for intelligent automation and data-driven insights.",
+    icon: "FaUserTie",
+    features: [
+      "AI-Powered Analytics & Insights",
+      "Custom SaaS Application Development",
+      "CRM & Customer Management",
+      "ERP & Business Process Automation",
+    ],
+    order: 1,
+  },
+  {
     title: "Travel & Tourism Platform",
     description: "Complete travel management system with booking, itinerary planning, and tour package management.",
     icon: "FaStore",
@@ -210,7 +222,7 @@ const services = [
       "Travel Itinerary",
       "Customer Management",
     ],
-    order: 1,
+    order: 2,
   },
   {
     title: "E-Commerce Solutions",
@@ -222,7 +234,7 @@ const services = [
       "Payment Integration",
       "Vendor Management",
     ],
-    order: 2,
+    order: 3,
   },
   {
     title: "Hospital & School Management System",
@@ -234,7 +246,7 @@ const services = [
       "Resource Management",
       "Billing & Fee Management",
     ],
-    order: 3,
+    order: 4,
   },
   {
     title: "Online Learning Platform",
@@ -246,7 +258,7 @@ const services = [
       "Progress Tracking",
       "Certificate Generation",
     ],
-    order: 4,
+    order: 5,
   },
   {
     title: "Personal Portfolio Websites",
@@ -258,7 +270,7 @@ const services = [
       "Contact Integration",
       "SEO Optimization",
     ],
-    order: 5,
+    order: 6,
   },
   {
     title: "And Many More...",
@@ -270,7 +282,7 @@ const services = [
       "Tour & Travel Systems",
       "Custom Business Solutions",
     ],
-    order: 6,
+    order: 7,
   },
 ];
 

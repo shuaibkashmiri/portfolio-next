@@ -146,7 +146,7 @@ const Blogs = () => {
           </div>
 
           {/* Mobile Slider */}
-          <div className="block md:hidden">
+          <div className="block md:hidden mb-16">
             <Swiper
               modules={[Autoplay, Pagination]}
               spaceBetween={20}
@@ -177,7 +177,7 @@ const Blogs = () => {
             ))}
           </div>
 
-          {/* Load More Button */}
+          {/* View All Button */}
           {hasMore && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -185,14 +185,14 @@ const Blogs = () => {
               transition={{ duration: 0.4 }}
               className="flex justify-center"
             >
-              <motion.button
+              <motion.a
+                href="/blogs"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={handleLoadMore}
-                className="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors"
+                className="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors inline-block"
               >
-                Load More Blogs
-              </motion.button>
+                View All Blogs
+              </motion.a>
             </motion.div>
           )}
         </motion.div>

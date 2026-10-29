@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import { FaPlay } from "react-icons/fa";
+import { highlightAIKeywords } from "@/utils/highlightAI";
 
 const Hero = () => {
   const [settings, setSettings] = useState(null);
@@ -109,7 +110,7 @@ const Hero = () => {
 
               {/* Subtitle */}
               <p className="text-gray-400 text-sm md:text-base lg:text-lg max-w-md relative z-30 bg-black/70 backdrop-blur-md p-2 rounded-lg lg:bg-transparent lg:backdrop-blur-none hidden lg:block">
-                {heroSubtitle}
+                {highlightAIKeywords(heroSubtitle)}
               </p>
 
               {/* About Me Button */}

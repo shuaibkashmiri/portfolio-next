@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { highlightAIKeywords } from "@/utils/highlightAI";
 
 const Experience = () => {
   const [experiences, setExperiences] = useState([]);
@@ -96,7 +97,7 @@ const Experience = () => {
                     </div>
 
                     <p className="text-gray-400 mb-4 leading-relaxed">
-                      {experience.description}
+                      {highlightAIKeywords(experience.description)}
                     </p>
 
                     {/* Technologies */}

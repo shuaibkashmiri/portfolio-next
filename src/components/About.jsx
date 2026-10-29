@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FaDownload } from "react-icons/fa";
+import { highlightAIKeywords } from "@/utils/highlightAI";
 
 const About = () => {
   const [settings, setSettings] = useState(null);
@@ -27,25 +28,35 @@ const About = () => {
   const aboutText = settings?.aboutText || "I am a dedicated and versatile full stack developer...";
   const fullName = settings?.fullName || "Shoaib Mushtaq Bhat";
 
-  // Function to highlight name in about text
+  // Function to highlight name AND AI keywords in about text
   const renderAboutText = () => {
-    if (!aboutText || !fullName) return aboutText;
+    if (!aboutText) return aboutText;
     
-    const parts = aboutText.split(fullName);
-    if (parts.length === 1) return aboutText; // Name not found in text
+    let processedText = aboutText;
+    const nameParts = [];
     
-    return (
-      <>
-        {parts.map((part, index) => (
-          <span key={index}>
-            {part}
-            {index < parts.length - 1 && (
-              <span className="text-purple-500 font-semibold">{fullName}</span>
-            )}
+    // First, split by full name to highlight it
+    if (fullName) {
+      const parts = aboutText.split(fullName);
+      parts.forEach((part, index) => {
+        nameParts.push(
+          <span key={`part-${index}`}>
+            {highlightAIKeywords(part)}
           </span>
-        ))}
-      </>
-    );
+        );
+        if (index < parts.length - 1) {
+          nameParts.push(
+            <span key={`name-${index}`} className="text-purple-500 font-semibold">
+              {fullName}
+            </span>
+          );
+        }
+      });
+      return <>{nameParts}</>;
+    }
+    
+    // If no full name, just highlight AI keywords
+    return highlightAIKeywords(aboutText);
   };
 
   const handleDownloadCV = () => {
@@ -105,17 +116,14 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   className="bg-white/5 backdrop-blur-sm rounded-lg p-4"
                 >
-                  <div className="mb-1">
+                  <div className="mb-1 flex items-baseline gap-1 flex-wrap sm:block">
                     <span className="text-3xl font-bold text-purple-500">
                       {yearsOfExperience}
                     </span>
-                    <span className="text-white font-semibold text-sm ml-1">
-                      Years of
+                    <span className="text-white font-semibold text-sm">
+                      Years of Experience
                     </span>
                   </div>
-                  <p className="text-white font-semibold text-sm">
-                    Experience
-                  </p>
                   <p className="text-gray-400 text-xs mt-1">
                     In the web design industry
                   </p>
@@ -130,17 +138,14 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   className="bg-white/5 backdrop-blur-sm rounded-lg p-4"
                 >
-                  <div className="mb-1">
+                  <div className="mb-1 flex items-baseline gap-1 flex-wrap sm:block">
                     <span className="text-3xl font-bold text-purple-500">
                       {projectsCompleted}
                     </span>
-                    <span className="text-white font-semibold text-sm ml-1">
-                      Projects
+                    <span className="text-white font-semibold text-sm">
+                      Projects Completed
                     </span>
                   </div>
-                  <p className="text-white font-semibold text-sm">
-                    Completed
-                  </p>
                   <p className="text-gray-400 text-xs mt-1">
                     For various clients & industries
                   </p>
@@ -155,12 +160,11 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   className="bg-white/5 backdrop-blur-sm rounded-lg p-4"
                 >
-                  <p className="text-white font-semibold text-sm mb-1">
-                    Freelance
-                  </p>
-                  <p className="text-white font-semibold text-sm mb-1">
-                    Available
-                  </p>
+                  <div className="mb-1 flex items-baseline gap-1 flex-wrap sm:block">
+                    <span className="text-white font-semibold text-sm">
+                      Freelance Available
+                    </span>
+                  </div>
                   <p className="text-gray-400 text-xs mt-1">
                     Open to new opportunities
                   </p>

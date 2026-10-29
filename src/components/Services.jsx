@@ -13,6 +13,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import { highlightAIKeywords } from "@/utils/highlightAI";
 
 const iconComponents = {
   FaStore,
@@ -24,13 +25,21 @@ const iconComponents = {
 
 const ServiceCard = ({ service, index }) => {
   const IconComponent = iconComponents[service.icon];
+  
+  const handleCardClick = () => {
+    // Open contact modal
+    const openEvent = new CustomEvent('openContactModal');
+    window.dispatchEvent(openEvent);
+  };
+  
   return (
     <motion.div
       whileInView={{ opacity: 1, y: 0 }}
       initial={{ opacity: 0, y: 30 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true }}
-      className="group bg-white/5 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/10 transition-all duration-300 flex flex-col border border-white/10 hover:border-purple-500/30 h-full"
+      onClick={handleCardClick}
+      className="group bg-white/5 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/10 transition-all duration-300 flex flex-col border border-white/10 hover:border-purple-500/30 h-full cursor-pointer"
     >
       <div className="mb-3">
         <div className="w-12 h-12 bg-purple-600/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-purple-500/30">
@@ -42,7 +51,9 @@ const ServiceCard = ({ service, index }) => {
         {service.title}
       </h3>
 
-      <p className="text-gray-400 mb-3 text-xs leading-relaxed">{service.description}</p>
+      <p className="text-gray-400 mb-3 text-xs leading-relaxed">
+        {highlightAIKeywords(service.description)}
+      </p>
 
       <div className="space-y-1.5 mt-auto">
         {service.features.map((feature, featureIndex) => (
@@ -118,9 +129,12 @@ const Services = () => {
           transition={{ duration: 0.6 }}
           className="bg-black rounded-3xl p-8 md:p-12 mb-2"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 text-center lg:text-left">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-center lg:text-left">
             Services
           </h2>
+          <p className="text-gray-400 text-base md:text-lg mb-8">
+            Comprehensive solutions including {highlightAIKeywords("AI-powered applications")}, SaaS platforms, CRM systems, and ERP solutions
+          </p>
 
           {/* Mobile Slider */}
           <div className="block sm:hidden">
