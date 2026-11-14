@@ -62,6 +62,7 @@ const Technologies = () => {
       try {
         const res = await fetch("/api/technologies", { cache: 'no-store' });
         const data = await res.json();
+        console.log('Fetched technologies:', data); // Debug log
         setTechnologies(data);
       } catch (error) {
         console.error("Error fetching technologies:", error);
@@ -113,7 +114,12 @@ const Technologies = () => {
         >
           {technologies.map((tech, index) => {
             const Icon = iconComponents[tech.icon];
-            if (!Icon) return null;
+            if (!Icon) {
+              console.log(`Missing icon for: ${tech.name} (${tech.icon})`);
+              return null;
+            }
+            
+            console.log(`Rendering ${tech.name} with color: ${tech.color}`);
             
             return (
               <motion.div

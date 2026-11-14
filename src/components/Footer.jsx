@@ -50,18 +50,35 @@ const Footer = () => {
               </h3>
               <div className="space-y-3">
                 <a
-                  href="mailto:shoaibmushtaqbhat@gmail.com"
+                  href="mailto:ping@shoaibcodes.info"
                   className="flex items-center text-gray-400 hover:text-purple-400 transition-colors duration-300"
                 >
-                  <FaEnvelope className="mr-3" />
+                  <FaEnvelope className="mr-3 flex-shrink-0" />
+                  <span className="text-sm">ping@shoaibcodes.info</span>
+                </a>
+                <a
+                  href="mailto:contact@shoaibcodes.info"
+                  className="flex items-center text-gray-400 hover:text-purple-400 transition-colors duration-300"
+                >
+                  <FaEnvelope className="mr-3 flex-shrink-0" />
+                  <span className="text-sm">contact@shoaibcodes.info</span>
+                </a>
+                <a
+                  href="mailto:bhatshoaibmushtaq@gmail.com"
+                  className="flex items-center text-gray-400 hover:text-purple-400 transition-colors duration-300"
+                >
+                  <FaEnvelope className="mr-3 flex-shrink-0" />
                   <span className="text-sm">bhatshoaibmushtaq@gmail.com</span>
                 </a>
-                <p className="flex items-center text-gray-400">
-                  <FaPhone className="mr-3" />
+                <a
+                  href="tel:+919541697271"
+                  className="flex items-center text-gray-400 hover:text-purple-400 transition-colors duration-300"
+                >
+                  <FaPhone className="mr-3 flex-shrink-0" />
                   <span className="text-sm">+91 9541697271</span>
-                </p>
+                </a>
                 <p className="flex items-center text-gray-400">
-                  <FaMapMarkerAlt className="mr-3" />
+                  <FaMapMarkerAlt className="mr-3 flex-shrink-0" />
                   <span className="text-sm">Srinagar, J&K, India</span>
                 </p>
               </div>

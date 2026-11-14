@@ -9,17 +9,6 @@ export default function LoadingScreen() {
   const [profileImage, setProfileImage] = useState("/home_profile.png");
 
   useEffect(() => {
-    // Check if this is the first visit in this session
-    const hasShownLoader = sessionStorage.getItem('hasShownLoader');
-    
-    if (hasShownLoader) {
-      // Skip loading screen, already shown in this session
-      return;
-    }
-    
-    // Set flag to prevent showing again in this session
-    sessionStorage.setItem('hasShownLoader', 'true');
-    
     // Try to fetch settings for profile image
     const fetchProfileImage = async () => {
       try {

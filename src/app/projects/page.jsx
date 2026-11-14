@@ -66,7 +66,7 @@ const ProjectCard = ({ project, index }) => {
         {/* Front Side */}
         <div
           style={{ backfaceVisibility: 'hidden' }}
-          className="absolute w-full h-full bg-white/5 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10 hover:border-purple-500/30 flex flex-col"
+          className="absolute w-full h-full bg-white/5 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10 hover:border-purple-500/30 flex flex-col group"
         >
           <div className="relative w-full h-40 flex-shrink-0">
             <Image
@@ -76,7 +76,7 @@ const ProjectCard = ({ project, index }) => {
               className="object-cover"
             />
           </div>
-          <div className="p-4 flex-1 flex flex-col overflow-hidden">
+          <div className="p-4 flex-1 flex flex-col overflow-hidden relative">
             <h3 className="text-lg font-bold text-white mb-2 line-clamp-2">
               {project.title}
             </h3>
@@ -92,6 +92,11 @@ const ProjectCard = ({ project, index }) => {
                   {tech}
                 </span>
               ))}
+              {project.technologies.length > 3 && (
+                <span className="rounded-full bg-purple-600/30 text-purple-300 px-2 py-0.5 text-xs font-bold border border-purple-600/50">
+                  +{project.technologies.length - 3}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -102,15 +107,30 @@ const ProjectCard = ({ project, index }) => {
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
           }}
-          className="absolute w-full h-full bg-gradient-to-br from-purple-600/20 to-purple-900/20 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-500/30 flex flex-col p-4 justify-between"
+          className="absolute w-full h-full bg-gradient-to-br from-purple-600/20 to-purple-900/20 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-500/30 flex flex-col p-4"
         >
-          <div className="overflow-y-auto project-description">
+          <div className="overflow-y-auto project-description flex-1">
             <h3 className="text-lg font-bold text-white mb-3">
               {project.title}
             </h3>
-            <p className="text-gray-300 text-sm leading-relaxed">
+            <p className="text-gray-300 text-sm leading-relaxed mb-4">
               {highlightAIKeywords(project.description)}
             </p>
+            
+            {/* All Technologies */}
+            <div className="mt-3">
+              <p className="text-xs font-semibold text-purple-200 mb-2">Technologies Used:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {project.technologies.map((tech, techIndex) => (
+                  <span
+                    key={techIndex}
+                    className="rounded-full bg-purple-600/30 text-purple-100 px-2.5 py-1 text-xs font-medium border border-purple-400/40"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
           {project.websiteUrl && (
             <motion.button

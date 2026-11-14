@@ -44,6 +44,14 @@ const SiteSettingsSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  contactEmailAlt: {
+    type: String,
+    default: 'contact@shoaibcodes.info',
+  },
+  pingEmail: {
+    type: String,
+    default: 'ping@shoaibcodes.info',
+  },
   contactPhone: {
     type: String,
     required: true,

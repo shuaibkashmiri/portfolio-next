@@ -23,6 +23,18 @@ export default function Home() {
   });
 
   useEffect(() => {
+    // Check if loader has been shown in this session
+    const hasShownLoader = sessionStorage.getItem('hasShownLoader');
+    
+    if (hasShownLoader) {
+      // Skip loading screen, already shown in this session
+      setIsLoading(false);
+      return;
+    }
+    
+    // Set flag to prevent showing again in this session
+    sessionStorage.setItem('hasShownLoader', 'true');
+    
     // Fetch all data in parallel
     const fetchAllData = async () => {
       try {

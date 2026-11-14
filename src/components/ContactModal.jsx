@@ -58,30 +58,43 @@ export default function ContactModal({ isOpen, onClose }) {
     setError("");
 
     try {
-      const res = await fetch("/api/contacts", {
+      // Save to database
+      const saveRes = await fetch("/api/contacts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      if (res.ok) {
-        setSuccess(true);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          message: "",
-        });
-        setTimeout(() => {
-          setSuccess(false);
-          onClose();
-        }, 2000);
-      } else {
-        setError("Failed to send message. Please try again.");
+      if (!saveRes.ok) {
+        throw new Error("Failed to save contact");
       }
+
+      // Send emails via Resend
+      const emailRes = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!emailRes.ok) {
+        console.error("Failed to send emails, but contact saved");
+      }
+
+      setSuccess(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        message: "",
+      });
+      setTimeout(() => {
+        setSuccess(false);
+        onClose();
+      }, 3000);
     } catch (error) {
       setError("An error occurred. Please try again.");
+      console.error("Contact form error:", error);
     } finally {
       setLoading(false);
     }
@@ -195,52 +208,64 @@ export default function ContactModal({ isOpen, onClose }) {
                   {/* Contact Info */}
                   <div>
                     <h4 className="text-lg font-semibold text-white mb-4">Contact Information</h4>
-                    <div className="space-y-6">
-                      <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <FaEnvelope className="text-purple-400 text-xl" />
+                    <div className="space-y-4">
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <FaEnvelope className="text-purple-400 text-lg" />
                         </div>
-                        <div>
-                          <p className="text-gray-400 text-sm mb-1">Email</p>
+                        <div className="flex-1">
+                          <p className="text-gray-400 text-xs mb-1">Email Addresses</p>
                           <a
-                            href={`mailto:${settings?.contactEmail || ''}`}
-                            className="text-white hover:text-purple-400 transition-colors"
+                            href="mailto:ping@shoaibcodes.info"
+                            className="text-white hover:text-purple-400 transition-colors block text-sm mb-1"
                           >
-                            {settings?.contactEmail || 'Loading...'}
+                            ping@shoaibcodes.info
+                          </a>
+                          <a
+                            href="mailto:contact@shoaibcodes.info"
+                            className="text-white hover:text-purple-400 transition-colors block text-sm mb-1"
+                          >
+                            contact@shoaibcodes.info
+                          </a>
+                          <a
+                            href={`mailto:${settings?.contactEmail || 'bhatshoaibmushtaq@gmail.com'}`}
+                            className="text-white hover:text-purple-400 transition-colors block text-sm"
+                          >
+                            {settings?.contactEmail || 'bhatshoaibmushtaq@gmail.com'}
                           </a>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <FaPhone className="text-purple-400 text-xl" />
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <FaPhone className="text-purple-400 text-lg" />
                         </div>
                         <div>
-                          <p className="text-gray-400 text-sm mb-1">Phone</p>
+                          <p className="text-gray-400 text-xs mb-1">Phone</p>
                           <a
                             href={`tel:${settings?.contactPhone || ''}`}
-                            className="text-white hover:text-purple-400 transition-colors"
+                            className="text-white hover:text-purple-400 transition-colors text-sm"
                           >
                             {settings?.contactPhone || 'Loading...'}
                           </a>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <FaMapMarkerAlt className="text-purple-400 text-xl" />
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <FaMapMarkerAlt className="text-purple-400 text-lg" />
                         </div>
                         <div>
-                          <p className="text-gray-400 text-sm mb-1">Location</p>
-                          <p className="text-white">
+                          <p className="text-gray-400 text-xs mb-1">Location</p>
+                          <p className="text-white text-sm">
                             {settings?.location || 'Loading...'}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-8 p-4 bg-white/5 rounded-lg border border-white/10">
-                        <p className="text-gray-400 text-sm">
-                          I'm available for freelance projects and collaborations. Feel free to reach out!
+                      <div className="mt-6 p-3 bg-white/5 rounded-lg border border-white/10">
+                        <p className="text-gray-400 text-xs">
+                          Available for freelance projects and collaborations. Feel free to reach out!
                         </p>
                       </div>
                     </div>
